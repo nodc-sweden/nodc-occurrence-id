@@ -410,7 +410,7 @@ class OccurrencesDatabase:
         df_with_id = df_with_id[self.all_columns]
 
         # Create mapper for adding ids to original dataframe
-        mapper = dict(zip(df_no_match[self.all_cols_column], df_no_match[self.id_column]))
+        mapper = dict(zip(df_with_id[self.all_cols_column], df_with_id[self.id_column]))
 
         # Add ids to database
         self._db_df = pl.concat([self._db_df, df_with_id], how="diagonal")

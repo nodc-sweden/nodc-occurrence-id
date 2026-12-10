@@ -6,11 +6,9 @@ from nodc_config import Config
 from nodc_occurrence_id import utils
 
 from ..occurrence import OccurrencesDatabase
+from .grey_seal import GreySealOccurrencesDatabase
 from .harbour_seal import HarbourSealOccurrencesDatabase
 from .plankton_imaging import PlanktonImagingOccurrencesDatabase
-
-# from .zoobenthos import ZoobenthosOccurrencesDatabase
-# from .grey_seal import GreySealOccurrencesDatabase
 
 
 def get_database_path(nodc_conf: Config, data_type: str) -> pathlib.Path | None:
@@ -23,17 +21,17 @@ def get_database_path(nodc_conf: Config, data_type: str) -> pathlib.Path | None:
 
 def get_occurrence_database_path_for_data_type(
     nodc_conf: Config, data_type: str
-) -> pathlib.Path:
+) -> pathlib.Path | None:
     db_path = get_database_path(nodc_conf, data_type)
     return db_path
 
 
 def get_occurrence_database_for_data_type(
     nodc_conf: Config, data_type: str, **kwargs
-) -> OccurrencesDatabase:
+) -> OccurrencesDatabase | None:
     cls = get_databases().get(data_type.lower())
     if not cls:
-        return
+        return None
     path = get_occurrence_database_path_for_data_type(nodc_conf, data_type)
     if not path:
         raise FileNotFoundError("No ")
